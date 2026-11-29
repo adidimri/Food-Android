@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Favorites and filters are backed up; the search cache is re-downloaded instead. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="foody.db" />
+        <include domain="file" path="datastore/foody_preferences.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="foody.db" />
+        <include domain="file" path="datastore/foody_preferences.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>
