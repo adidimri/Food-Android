@@ -5,6 +5,7 @@ import com.adidimri.foody.core.model.DietType
 import com.adidimri.foody.core.model.MealType
 import com.adidimri.foody.core.model.SearchParams
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -14,6 +15,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 /** Runs the real DataStore on a temp file (plain JVM, no Android needed). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class DataStoreUserPreferencesTest {
 
     @get:Rule
