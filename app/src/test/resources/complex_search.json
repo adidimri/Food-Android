@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "id": 716429,
+      "title": "  Pasta with Garlic, Scallions, Cauliflower & Breadcrumbs ",
+      "image": "https://img.example.test/716429-312x231.jpg",
+      "summary": "You can never have <b>too many</b> main course recipes, so give Pasta with Garlic a try. One serving contains <b>543 calories</b>. Fish &amp; chips lovers: <a href=\"https://example.test\">see more</a>.",
+      "readyInMinutes": 45,
+      "servings": 2,
+      "aggregateLikes": 209,
+      "sourceName": "Full Belly Sisters",
+      "sourceUrl": "https://example.test/pasta",
+      "vegan": false,
+      "vegetarian": true,
+      "glutenFree": false,
+      "dairyFree": false,
+      "veryHealthy": false,
+      "cheap": false,
+      "unknownFieldFromTheApi": {"nested": true},
+      "extendedIngredients": [
+        {"name": "butter", "original": "1 tbsp butter", "amount": 1.0, "unit": "tbsp", "consistency": "SOLID"},
+        {"name": "cauliflower florets", "original": "about 2 cups frozen cauliflower florets", "amount": 2.0, "unit": "cups"},
+        {"name": "butter", "original": "1 tbsp butter", "amount": 1.0, "unit": "tbsp"},
+        {"name": null, "original": null, "amount": null, "unit": null}
+      ],
+      "analyzedInstructions": [
+        {"name": "", "steps": [
+          {"number": 1, "step": "Heat the butter in a pan."},
+          {"number": 2, "step": "  "},
+          {"number": 3, "step": "Add the cauliflower and cook until golden."}
+        ]}
+      ]
+    },
+    {
+      "id": 715538,
+      "title": null,
+      "image": null,
+      "summary": null,
+      "readyInMinutes": null,
+      "aggregateLikes": null,
+      "sourceUrl": "not a url",
+      "vegan": null
+    }
+  ],
+  "offset": 0,
+  "number": 2,
+  "totalResults": 86
+}
