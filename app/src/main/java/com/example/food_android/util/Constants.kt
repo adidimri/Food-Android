@@ -1,10 +1,12 @@
 package com.example.food_android.util
 
+import com.example.food_android.BuildConfig
+
 class Constants {
 
     companion object {
 
-        const val API_KEY = "e9bf7f10c3084862996f9bbf06ebe4e6"
+        val API_KEY: String = BuildConfig.API_KEY
         const val BASE_URL = "https://api.spoonacular.com"
 
         // API Query Keys
