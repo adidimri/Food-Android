@@ -1,37 +1,96 @@
 <resources>
-    <string name="app_name">Food-Android</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="recipes_fragment">Recipes</string>
-    <string name="food_joke">Joke</string>
-    <string name="favorite_recipes_fragment">Favorites</string>
-    <string name="no_internet_connection">No Internet Connection.</string>
+    <string name="app_name">Foody</string>
 
-    // Bottom Sheet
-    <string name="meal_type">Meal Type</string>
-    <string name="main_course">Main Course</string>
-    <string name="side_dish">Side Dish</string>
-    <string name="dessert">Dessert</string>
-    <string name="appetizer">Appetizer</string>
-    <string name="salad">Salad</string>
-    <string name="bread">Bread</string>
-    <string name="breakfast">Breakfast</string>
-    <string name="soup">Soup</string>
-    <string name="beverage">Beverage</string>
-    <string name="sauce">Sauce</string>
-    <string name="marinade">Marinade</string>
-    <string name="fingerfood">FingerFood</string>
-    <string name="snack">Snack</string>
-    <string name="drink">Drink</string>
-    <string name="gluten_free">Gluten Free</string>
-    <string name="ketogenic">Ketogenic</string>
-    <string name="vegetarian">Vegetarian</string>
-    <string name="vegan">Vegan</string>
-    <string name="pescetarian">Pescetarian</string>
-    <string name="paleo">Paleo</string>
-    <string name="primal">Primal</string>
-    <string name="whole30">Whole30</string>
-    <string name="diet_type">Diet Type</string>
+    <!-- Navigation -->
+    <string name="tab_recipes">Recipes</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_joke">Joke</string>
+    <string name="back">Back</string>
+
+    <!-- Recipes -->
+    <string name="search_hint">Search recipes</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filters">Filters</string>
+    <string name="any_meal">Any meal</string>
+    <string name="any_diet">Any diet</string>
+    <string name="recipes_empty_title">No recipes found</string>
+    <string name="recipes_empty_body">Nothing matches these filters. Try another meal or diet type.</string>
+    <string name="change_filters">Change filters</string>
+    <string name="retry">Retry</string>
+    <string name="minutes_short">%d min</string>
+    <string name="likes_content_description">%d likes</string>
+    <string name="powered_by">Recipe data by Spoonacular</string>
+
+    <!-- Filter sheet -->
+    <string name="meal_type">Meal type</string>
+    <string name="diet_type">Diet</string>
     <string name="apply">Apply</string>
+    <string name="reset">Reset</string>
+    <string name="any">Any</string>
+    <string name="meal_main_course">Main course</string>
+    <string name="meal_side_dish">Side dish</string>
+    <string name="meal_dessert">Dessert</string>
+    <string name="meal_appetizer">Appetizer</string>
+    <string name="meal_salad">Salad</string>
+    <string name="meal_bread">Bread</string>
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_soup">Soup</string>
+    <string name="meal_beverage">Beverage</string>
+    <string name="meal_sauce">Sauce</string>
+    <string name="meal_marinade">Marinade</string>
+    <string name="meal_finger_food">Finger food</string>
+    <string name="meal_snack">Snack</string>
+    <string name="meal_drink">Drink</string>
+    <string name="diet_gluten_free">Gluten free</string>
+    <string name="diet_ketogenic">Ketogenic</string>
+    <string name="diet_vegetarian">Vegetarian</string>
+    <string name="diet_vegan">Vegan</string>
+    <string name="diet_pescetarian">Pescetarian</string>
+    <string name="diet_paleo">Paleo</string>
+    <string name="diet_primal">Primal</string>
+    <string name="diet_whole30">Whole30</string>
 
+    <!-- Badges -->
+    <string name="badge_vegan">Vegan</string>
+    <string name="badge_vegetarian">Vegetarian</string>
+    <string name="badge_gluten_free">Gluten free</string>
+    <string name="badge_dairy_free">Dairy free</string>
+    <string name="badge_healthy">Healthy</string>
+    <string name="badge_cheap">Budget</string>
+
+    <!-- Detail -->
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="share">Share</string>
+    <string name="share_text">%1$s\n%2$s</string>
+    <string name="about">About</string>
+    <string name="ingredients">Ingredients</string>
+    <string name="ingredients_count">Ingredients (%d)</string>
+    <string name="instructions">Instructions</string>
+    <string name="open_full_recipe">Open full recipe</string>
+    <string name="by_source">by %s</string>
+    <string name="stat_minutes">Minutes</string>
+    <string name="stat_servings">Servings</string>
+    <string name="stat_likes">Likes</string>
+    <string name="recipe_not_found">This recipe is no longer available offline.</string>
+
+    <!-- Favorites -->
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_body">Tap the heart on any recipe to keep it here, even offline.</string>
+    <string name="removed_from_favorites">Removed from favorites</string>
+    <string name="undo">Undo</string>
+
+    <!-- Joke -->
+    <string name="joke_title">Food joke of the moment</string>
+    <string name="another_joke">Another one</string>
+    <string name="joke_empty">No joke loaded yet.</string>
+
+    <!-- Errors -->
+    <string name="error_missing_api_key">No Spoonacular API key configured. Add SPOONACULAR_API_KEY to local.properties and rebuild.</string>
+    <string name="error_invalid_api_key">The Spoonacular API key was rejected. Check SPOONACULAR_API_KEY.</string>
+    <string name="error_quota">Daily Spoonacular quota reached. Try again tomorrow.</string>
+    <string name="error_no_connection">No internet connection.</string>
+    <string name="error_timeout">The server took too long to respond.</string>
+    <string name="error_server">Server error (%d). Please try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
 </resources>
