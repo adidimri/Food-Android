@@ -17,8 +17,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(AndroidJUnit4::class)
+// Native graphics give real text measurement, needed to detect an overflowing summary.
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h891dp")
 class RecipeDetailScreenTest {
 
@@ -82,5 +85,22 @@ class RecipeDetailScreenTest {
 
         composeRule.onNodeWithText("This recipe is no longer available offline.").assertIsDisplayed()
         composeRule.onNodeWithTag("favorite_button").assertDoesNotExist()
+    }
+
+    @Test
+    fun longSummary_isCollapsedUntilReadMore() {
+        val long = List(20) { "This sentence makes the summary much longer than four lines." }.joinToString(" ")
+        setContent(RecipeDetailUiState.Success(TestData.shakshuka.copy(summary = long), isFavorite = false))
+
+        composeRule.onNodeWithText("Read more").performClick()
+        composeRule.onNodeWithTag("recipe_detail").performScrollToNode(hasText("Show less"))
+        composeRule.onNodeWithText("Show less").assertIsDisplayed()
+    }
+
+    @Test
+    fun shortSummary_hasNoReadMore() {
+        setContent(RecipeDetailUiState.Success(TestData.pastaPomodoro, isFavorite = false))
+
+        composeRule.onNodeWithText("Read more").assertDoesNotExist()
     }
 }

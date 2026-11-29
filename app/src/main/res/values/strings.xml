@@ -63,6 +63,8 @@
     <string name="share">Share</string>
     <string name="share_text">%1$s\n%2$s</string>
     <string name="about">About</string>
+    <string name="read_more">Read more</string>
+    <string name="show_less">Show less</string>
     <string name="ingredients_count">Ingredients (%d)</string>
     <string name="instructions">Instructions</string>
     <string name="open_full_recipe">Open full recipe</string>

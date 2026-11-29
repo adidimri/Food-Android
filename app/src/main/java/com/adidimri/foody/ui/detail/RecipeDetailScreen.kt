@@ -42,7 +42,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -60,6 +66,7 @@ import com.adidimri.foody.core.model.Recipe
 import com.adidimri.foody.ui.components.DietBadges
 import com.adidimri.foody.ui.components.MessageState
 import com.adidimri.foody.ui.components.RecipeImage
+import com.adidimri.foody.ui.components.largeRecipeImageUrl
 import com.adidimri.foody.ui.theme.LocalFoodyAccents
 
 @Composable
@@ -147,7 +154,7 @@ private fun RecipeDetailContent(recipe: Recipe, onOpenSource: (String) -> Unit) 
                 shape = MaterialTheme.shapes.extraLarge,
                 modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().aspectRatio(16f / 10f),
             ) {
-                RecipeImage(recipe.imageUrl, Modifier.fillMaxSize())
+                RecipeImage(largeRecipeImageUrl(recipe.imageUrl), Modifier.fillMaxSize())
             }
         }
         item {
@@ -172,7 +179,7 @@ private fun RecipeDetailContent(recipe: Recipe, onOpenSource: (String) -> Unit) 
                 DietBadges(recipe.diet)
                 if (recipe.summary.isNotEmpty()) {
                     SectionTitle(stringResource(R.string.about))
-                    Text(recipe.summary, style = MaterialTheme.typography.bodyMedium)
+                    ExpandableText(recipe.summary)
                 }
                 if (recipe.ingredients.isNotEmpty()) {
                     SectionTitle(stringResource(R.string.ingredients_count, recipe.ingredients.size))
@@ -216,6 +223,26 @@ private fun RecipeDetailContent(recipe: Recipe, onOpenSource: (String) -> Unit) 
                     Text(stringResource(R.string.open_full_recipe))
                 }
             }
+        }
+    }
+}
+
+/** Spoonacular summaries can run to a dozen lines; show the start and let the user expand it. */
+@Composable
+private fun ExpandableText(text: String, collapsedLines: Int = 4) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var overflows by remember { mutableStateOf(false) }
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        maxLines = if (expanded) Int.MAX_VALUE else collapsedLines,
+        overflow = TextOverflow.Ellipsis,
+        onTextLayout = { if (!expanded) overflows = it.hasVisualOverflow },
+        modifier = Modifier.testTag("recipe_summary"),
+    )
+    if (overflows || expanded) {
+        TextButton(onClick = { expanded = !expanded }, contentPadding = PaddingValues(0.dp)) {
+            Text(stringResource(if (expanded) R.string.show_less else R.string.read_more))
         }
     }
 }
