@@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,6 +51,7 @@ import com.adidimri.foody.core.model.Recipe
 import com.adidimri.foody.ui.components.MessageState
 import com.adidimri.foody.ui.components.RecipeCard
 import com.adidimri.foody.ui.components.RecipeCardPlaceholder
+import com.adidimri.foody.ui.components.icon
 import com.adidimri.foody.ui.components.isRetryable
 import com.adidimri.foody.ui.components.message
 
@@ -138,7 +138,7 @@ fun RecipesScreen(
                     RecipesContent.Error -> {
                         val error = checkNotNull(uiState.error)
                         MessageState(
-                            icon = Icons.Outlined.CloudOff,
+                            icon = error.icon,
                             title = error.message(),
                             body = null,
                             actionLabel = if (error.isRetryable) stringResource(R.string.retry) else null,

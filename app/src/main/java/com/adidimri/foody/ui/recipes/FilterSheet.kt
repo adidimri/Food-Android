@@ -15,6 +15,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
@@ -74,26 +79,18 @@ fun FilterSheetContent(
         Text(stringResource(R.string.meal_type), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = mealType == null, onClick = { mealType = null }, label = { Text(stringResource(R.string.any)) })
+            ChoiceChip(stringResource(R.string.any), selected = mealType == null) { mealType = null }
             MealType.entries.forEach { type ->
-                FilterChip(
-                    selected = mealType == type,
-                    onClick = { mealType = type },
-                    label = { Text(stringResource(type.labelRes)) },
-                )
+                ChoiceChip(stringResource(type.labelRes), selected = mealType == type) { mealType = type }
             }
         }
         Spacer(Modifier.height(16.dp))
         Text(stringResource(R.string.diet_type), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = dietType == null, onClick = { dietType = null }, label = { Text(stringResource(R.string.any)) })
+            ChoiceChip(stringResource(R.string.any), selected = dietType == null) { dietType = null }
             DietType.entries.forEach { type ->
-                FilterChip(
-                    selected = dietType == type,
-                    onClick = { dietType = type },
-                    label = { Text(stringResource(type.labelRes)) },
-                )
+                ChoiceChip(stringResource(type.labelRes), selected = dietType == type) { dietType = type }
             }
         }
         Spacer(Modifier.height(24.dp))
@@ -111,4 +108,18 @@ fun FilterSheetContent(
         }
         Spacer(Modifier.height(16.dp))
     }
+}
+
+@Composable
+private fun ChoiceChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = if (selected) {
+            { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+        } else {
+            null
+        },
+    )
 }
