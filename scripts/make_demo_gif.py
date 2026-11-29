@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Assemble the frames written by DemoFlowTest into docs/demo.gif.
+"""Assemble the frames written by LiveDemoFlowTest into docs/demo.gif.
 
 Usage:
-    ./gradlew :app:recordRoborazziDebug --tests '*DemoFlowTest*'
+    ./gradlew :app:recordRoborazziDebug --tests '*LiveDemoFlowTest*' -PliveScreenshots
     python3 scripts/make_demo_gif.py   # needs Pillow (pip install pillow)
 """
 from pathlib import Path

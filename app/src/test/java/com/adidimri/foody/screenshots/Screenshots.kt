@@ -6,8 +6,13 @@ import java.io.File
 object Screenshots {
     private val docsDir = File(System.getProperty("foody.docsDir") ?: "build/docs")
     private val framesDir = File(System.getProperty("foody.demoFramesDir") ?: "build/demo-frames")
+    private val sampleDir = File(System.getProperty("foody.sampleScreenshotsDir") ?: "build/screenshots/sample")
 
+    /** README images, rendered from live Spoonacular data by [LiveScreenshotTest]. */
     fun readme(name: String): String = File(docsDir, "screenshots/$name.png").absolutePath
+
+    /** Sample-data renders from [ScreenshotTest], kept out of the README. */
+    fun sample(name: String): String = File(sampleDir, "$name.png").absolutePath
 
     fun demoFrame(index: Int): String = File(framesDir, "frame_%02d.png".format(index)).absolutePath
 

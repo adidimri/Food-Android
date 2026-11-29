@@ -29,9 +29,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Renders the real screens with sample data on the JVM (Robolectric native graphics).
- * Images are only written when recording: `./gradlew recordRoborazziDebug`.
- * In a normal test run these still compose and lay out every screen, so they catch crashes.
+ * Renders the real screens with hand-written sample data on the JVM (Robolectric native
+ * graphics), with no network. Runs in CI on every build to catch rendering crashes; when
+ * recording, images go to app/build/screenshots/sample for review. The README images come
+ * from [LiveScreenshotTest] instead.
  */
 @OptIn(ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -54,7 +55,7 @@ class ScreenshotTest {
     private fun capture(name: String, darkTheme: Boolean = false, content: @Composable () -> Unit) {
         composeRule.setContent { FoodyTheme(darkTheme = darkTheme) { content() } }
         composeRule.waitForIdle()
-        composeRule.onRoot().captureRoboImage(Screenshots.readme(name))
+        composeRule.onRoot().captureRoboImage(Screenshots.sample(name))
     }
 
     @Composable
@@ -84,7 +85,7 @@ class ScreenshotTest {
         }
         composeRule.waitForIdle()
         // The bottom sheet lives in its own window, so capture the whole screen.
-        captureScreenRoboImage(Screenshots.readme("filters"))
+        captureScreenRoboImage(Screenshots.sample("filters"))
     }
 
     @Test

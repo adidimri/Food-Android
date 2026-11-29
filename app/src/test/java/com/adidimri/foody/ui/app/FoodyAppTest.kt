@@ -11,7 +11,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.adidimri.foody.MainActivity
+import com.adidimri.foody.core.result.Outcome
+import com.adidimri.foody.data.preferences.UserPreferences
+import com.adidimri.foody.data.repository.JokeRepository
+import com.adidimri.foody.data.repository.RecipeRepository
+import com.adidimri.foody.di.RepositoryModule
 import com.adidimri.foody.testing.FakeImagesRule
+import com.adidimri.foody.testing.FakeJokeRepository
+import com.adidimri.foody.testing.FakeRecipeRepository
+import com.adidimri.foody.testing.FakeUserPreferences
+import dagger.hilt.android.testing.BindValue
+import dagger.hilt.android.testing.UninstallModules
 import com.adidimri.foody.testing.TestData
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -26,6 +36,7 @@ import org.robolectric.annotation.Config
  * on Android 8.0 (API 26) and Android 9 (API 28), the oldest versions it supports.
  */
 @HiltAndroidTest
+@UninstallModules(RepositoryModule::class)
 @RunWith(AndroidJUnit4::class)
 @Config(application = HiltTestApplication::class, sdk = [26, 28], qualifiers = "w411dp-h891dp")
 class FoodyAppTest {
@@ -38,6 +49,22 @@ class FoodyAppTest {
 
     @get:Rule(order = 2)
     val composeRule = createAndroidComposeRule<MainActivity>()
+
+    // In-memory fakes replace the real repositories for this test only.
+    @BindValue
+    @JvmField
+    val recipeRepository: RecipeRepository = FakeRecipeRepository()
+
+    @BindValue
+    @JvmField
+    val jokeRepository: JokeRepository = FakeJokeRepository().apply {
+        results += Outcome.Success("Why did the tomato blush? Because it saw the salad dressing!")
+        results += Outcome.Success("I'm on a seafood diet. I see food, and I eat it.")
+    }
+
+    @BindValue
+    @JvmField
+    val userPreferences: UserPreferences = FakeUserPreferences()
 
     @Test
     fun launch_loadsRecipes() {

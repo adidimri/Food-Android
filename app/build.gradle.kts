@@ -80,6 +80,12 @@ android {
                 // Screenshot tests write README images here when recording.
                 it.systemProperty("foody.docsDir", rootProject.file("docs").absolutePath)
                 it.systemProperty("foody.demoFramesDir", layout.buildDirectory.dir("demo-frames").get().asFile.absolutePath)
+                it.systemProperty("foody.sampleScreenshotsDir", layout.buildDirectory.dir("screenshots/sample").get().asFile.absolutePath)
+                // -PliveScreenshots enables the opt-in tests that render README images from the
+                // real Spoonacular API. Normal builds and CI never pass it, so they stay offline.
+                val live = project.hasProperty("liveScreenshots")
+                it.systemProperty("foody.live", live)
+                if (live) it.systemProperty("foody.apiKey", spoonacularApiKey)
                 it.maxHeapSize = "3g"
             }
         }

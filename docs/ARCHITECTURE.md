@@ -48,7 +48,8 @@ If the request fails, the cache is left untouched. The ViewModel stores the `Dat
 - Each destination has a **stateless screen** (`RecipesScreen`, `RecipeDetailScreen`, `FavoritesScreen`, `JokeScreen`) that takes a `UiState` and lambdas, plus a thin `…Route` composable that gets its ViewModel with `hiltViewModel()` and collects state with `collectAsStateWithLifecycle()`.
 - `ui/FoodyApp.kt` holds the `Scaffold`, the bottom `NavigationBar` and a `NavHost` with **type-safe routes** (`@Serializable` objects and `RecipeDetailRoute(recipeId)`). Tabs save and restore their state; the bottom bar is hidden on the details screen.
 - One-off messages (an error while cached results are shown, "Removed from favorites") are part of the state and acknowledged by the screen (`onErrorMessageShown`, `onUndoDismissed`), following the Android guidance for UI events.
-- Images load with Coil 3. A shimmer placeholder shows while loading, and a neutral placeholder replaces missing or broken images.
+- Images load with Coil 3. A shimmer placeholder shows while loading, and a neutral placeholder replaces missing or broken images. The details screen requests Spoonacular's larger 636x393 photo instead of the list thumbnail.
+- Long Spoonacular summaries are collapsed to four lines with **Read more**, so the ingredients are visible without scrolling far.
 
 ### State
 
@@ -128,7 +129,7 @@ Repositories return `Outcome.Success` or `Outcome.Failure(DataError)` and never 
 | **Hilt** | Several ViewModels share repositories, Retrofit, Room and DataStore with different lifetimes. Hilt also makes it easy to swap in fakes for whole-app tests with `@TestInstallIn`. |
 | **kotlinx.serialization instead of Gson** | Compile-time serializers, Kotlin defaults and nullability respected (Gson can put `null` into non-null Kotlin fields), and no reflection to keep for R8. |
 | **20 results per search** | Each recipe with full information costs Spoonacular quota points. 20 is a full screen and a half and keeps the free plan usable. |
-| **Screenshots rendered by tests** | Robolectric native graphics + Roborazzi render the real Compose UI on the JVM. README images can't go stale, and the same tests catch rendering crashes in CI. |
+| **Screenshots rendered by tests** | Robolectric native graphics + Roborazzi render the real Compose UI on the JVM. README images come from live API data so they show real recipes; a sample-data copy of the same screens runs in CI to catch rendering crashes without a key. |
 | **`minSdk 26`** | Covers the vast majority of active devices and allows `java.time` without desugaring. CI and tests explicitly cover Android 8.0 and 9. |
 
 ## Testing strategy
@@ -143,10 +144,10 @@ Repositories return `Outcome.Success` or `Outcome.Failure(DataError)` and never 
 | ViewModel | fakes + `kotlinx-coroutines-test` | loading, empty, error, cancellation, undo |
 | UI | Compose UI tests on Robolectric | filters sheet, search, retry, snackbar, undo |
 | Whole app | Hilt `@TestInstallIn` fakes + `MainActivity` | open → favorite → Favorites tab, on Android 8.0 and 9 |
-| Screenshots | Roborazzi | README images and demo GIF |
+| Screenshots | Roborazzi | sample-data renders on every run; README images and GIF from live data (opt-in) |
 | Real device | Android 9 emulator in CI | install, launch, visit all tabs, fail on any crash |
 
-No test calls the real Spoonacular API: everything uses `MockWebServer` or in-memory fakes, and the food pictures in screenshots are drawn by `FoodArt` in the test sources.
+The regular suite never calls the real Spoonacular API: everything uses `MockWebServer` or in-memory fakes, and sample-data screenshots use pictures drawn by `FoodArt`. The README images come from `LiveScreenshotTest` and `LiveDemoFlowTest`, which use the production Retrofit and Room code against the real API. They only run with `-PliveScreenshots` and a key, and are skipped in CI.
 
 CI runs lint, all tests, a debug APK build and the emulator smoke test on every pull request ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)). Pushing a `v*` tag runs [`release.yml`](../.github/workflows/release.yml), which builds a minified release APK and attaches it to a GitHub Release.
 
@@ -162,7 +163,7 @@ CI runs lint, all tests, a debug APK build and the emulator smoke test on every 
 | Network | Gson, key as a query parameter | kotlinx.serialization, key as a redacted header, typed errors |
 | Storage | Whole response as one JSON row | Normalized recipe rows in API order + separate favorites table |
 | Features | Recipe list and filter sheet (Favorites and Joke tabs were empty) | Search, pull to refresh, details with ingredients and steps, favorites, food joke, dark theme |
-| Tests | Template tests only | 107 tests, including Android 8.0/9 runs and screenshots |
+| Tests | Template tests only | 110 tests, including Android 8.0/9 runs and screenshots, plus opt-in live screenshot tests |
 | CI/CD | None | GitHub Actions CI, Android 9 emulator, release pipeline |
 
 ### Bugs fixed
