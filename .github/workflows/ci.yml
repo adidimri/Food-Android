@@ -5,9 +5,15 @@ on:
     branches: [master, develop]
   pull_request:
   workflow_dispatch:
+  # Called by weekly-promote.yml to test develop before merging it into master.
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -21,6 +27,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
 
       - uses: actions/setup-java@v6
         with:
@@ -62,6 +70,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
 
       - uses: actions/setup-java@v6
         with:
