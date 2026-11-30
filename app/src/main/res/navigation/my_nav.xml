@@ -7,17 +7,30 @@
 
     <fragment
         android:id="@+id/recipesFragment"
-        android:name="com.example.food_android.RecipesFragment"
+        android:name="com.example.food_android.ui.fragments.recipes.RecipesFragment"
         android:label="Recipes"
-        tools:layout="@layout/fragment_recipes" />
+        tools:layout="@layout/fragment_recipes" >
+        <action
+            android:id="@+id/action_recipesFragment_to_recipesBottomSheet"
+            app:destination="@id/recipesBottomSheet" />
+    </fragment>
     <fragment
         android:id="@+id/favoriteRecpiesFragment"
-        android:name="com.example.food_android.FavoriteRecpiesFragment"
+        android:name="com.example.food_android.ui.fragments.favorites.FavoriteRecpiesFragment"
         android:label="Favorites"
         tools:layout="@layout/fragment_favorite_recpies" />
     <fragment
         android:id="@+id/foodJokeFragment"
-        android:name="com.example.food_android.FoodJokeFragment"
+        android:name="com.example.food_android.ui.fragments.foodjoke.FoodJokeFragment"
         android:label="Food Joke"
         tools:layout="@layout/fragment_food_joke" />
+    <dialog
+        android:id="@+id/recipesBottomSheet"
+        android:name="com.example.food_android.ui.fragments.recipes.bottomsheet.RecipesBottomSheet"
+        android:label="recipes_bottom_sheet"
+        tools:layout="@layout/recipes_bottom_sheet" >
+        <action
+            android:id="@+id/action_recipesBottomSheet_to_recipesFragment"
+            app:destination="@id/recipesFragment" />
+    </dialog>
 </navigation>
