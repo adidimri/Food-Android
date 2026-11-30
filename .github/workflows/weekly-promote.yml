@@ -1,0 +1,107 @@
+name: Weekly promote
+
+# Once a week: if develop has commits that master doesn't, open a PR develop -> master,
+# run CI on develop, and merge the PR (merge commit) when CI passes.
+# CI is called directly because PRs opened with GITHUB_TOKEN don't trigger other workflows,
+# and Release is called after the merge for the same reason.
+on:
+  schedule:
+    - cron: '17 6 * * 0'   # Sundays 06:17 UTC (08:17 Israel winter time)
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-promote
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Any new commits on develop?
+    runs-on: ubuntu-latest
+    outputs:
+      ahead: ${{ steps.diff.outputs.ahead }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          AHEAD=$(git rev-list --count origin/master..origin/develop)
+          echo "ahead=$AHEAD" >> "$GITHUB_OUTPUT"
+          echo "develop is $AHEAD commit(s) ahead of master" >> "$GITHUB_STEP_SUMMARY"
+
+  pr:
+    name: Open or reuse PR
+    needs: check
+    if: needs.check.outputs.ahead != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NUM=$(gh pr list --base master --head develop --state open --json number --jq '.[0].number')
+          if [ -z "$NUM" ]; then
+            {
+              echo "Weekly promotion of \`develop\` into \`master\`."
+              echo
+              echo "Merged automatically when CI passes on \`develop\`."
+              echo
+              echo "### Commits"
+              git log --no-merges --pretty='- %s (%h)' origin/master..origin/develop | head -100
+            } > body.md
+            URL=$(gh pr create --base master --head develop \
+              --title "Weekly promote: develop → master ($(date -u +%Y-%m-%d))" \
+              --body-file body.md)
+            NUM=${URL##*/}
+          fi
+          echo "number=$NUM" >> "$GITHUB_OUTPUT"
+
+  verify:
+    name: CI on develop
+    needs: pr
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: develop
+    secrets: inherit
+
+  merge:
+    name: Merge or report
+    needs: [pr, verify]
+    if: always() && needs.pr.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge when CI passed
+        if: needs.verify.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge ${{ needs.pr.outputs.number }} --repo ${{ github.repository }} --merge
+      - name: Comment when CI failed
+        if: needs.verify.result != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ needs.pr.outputs.number }} --repo ${{ github.repository }} \
+            --body "CI did not pass on \`develop\` (${{ needs.verify.result }}), so this PR was not merged. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          exit 1
+
+  release:
+    name: Release APK
+    needs: merge
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    secrets: inherit

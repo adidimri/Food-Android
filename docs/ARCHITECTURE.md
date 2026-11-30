@@ -149,7 +149,7 @@ Repositories return `Outcome.Success` or `Outcome.Failure(DataError)` and never 
 
 The regular suite never calls the real Spoonacular API: everything uses `MockWebServer` or in-memory fakes, and sample-data screenshots use pictures drawn by `FoodArt`. The README images come from `LiveScreenshotTest` and `LiveDemoFlowTest`, which use the production Retrofit and Room code against the real API. They only run with `-PliveScreenshots` and a key, and are skipped in CI.
 
-CI runs lint, all tests, a debug APK build and the emulator smoke test on every pull request ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)). Pushing a `v*` tag runs [`release.yml`](../.github/workflows/release.yml), which builds a minified release APK and attaches it to a GitHub Release.
+CI runs lint, all tests, a debug APK build and the emulator smoke test on every pull request ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)). When `master` changes, [`release.yml`](../.github/workflows/release.yml) reads `versionName` and, if tag `v<versionName>` doesn't exist yet, builds a minified release APK (signed with the debug key) and publishes it as a GitHub Release. Every Sunday [`weekly-promote.yml`](../.github/workflows/weekly-promote.yml) opens a PR from `develop` to `master`, runs CI on `develop` and merges the PR when it passes.
 
 ## What changed from v1
 

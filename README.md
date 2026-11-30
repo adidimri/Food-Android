@@ -4,12 +4,16 @@
 
 **A recipe finder that keeps working offline.** Search thousands of recipes by meal and diet, read the ingredients and steps, and save favorites that stay on your phone.
 
-[![CI](https://github.com/adidimri/Food-Android/actions/workflows/ci.yml/badge.svg)](https://github.com/adidimri/Food-Android/actions/workflows/ci.yml)
+<!-- showcase:badges:start -->
+[![CI](https://github.com/adidimri/Food-Android/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/adidimri/Food-Android/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/adidimri/Food-Android)](https://github.com/adidimri/Food-Android/releases/latest)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white)
 ![Min SDK](https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white)
 ![Target SDK](https://img.shields.io/badge/targetSdk-37-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Last commit](https://img.shields.io/github/last-commit/adidimri/Food-Android/develop)
+<!-- showcase:badges:end -->
 
 <img src="docs/demo.gif" width="300" alt="Demo: filtering for vegetarian breakfasts, opening a recipe, saving it to favorites and reading a food joke">
 
@@ -49,7 +53,7 @@
 | Persistence | Room 2.8 with an exported schema, DataStore Preferences |
 | Testing | JUnit 4, Truth, kotlinx-coroutines-test, MockWebServer, Robolectric, Compose UI tests, Hilt testing, Roborazzi |
 | Build | Gradle 9.6 (Kotlin DSL), AGP 9.5, version catalog, KSP, R8 minification |
-| CI/CD | GitHub Actions: lint, tests, APK and an Android 9 emulator smoke test on every PR; tagged releases publish an APK |
+| CI/CD | GitHub Actions: lint, tests, APK and an Android 9 emulator smoke test on every PR; each new `versionName` on `master` publishes an APK; a weekly job promotes `develop` to `master` when CI passes |
 
 ## Architecture
 
