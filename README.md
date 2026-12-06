@@ -202,6 +202,13 @@ scripts/              # Screenshot/GIF generation and the emulator smoke test
 
 - Recipe data, images and jokes are provided by the **[Spoonacular API](https://spoonacular.com/food-api)**. Foody is not affiliated with Spoonacular, and recipes belong to their original authors, which the app links to.
 - Icons are from [Material Symbols](https://fonts.google.com/icons) (Apache-2.0).
+- This project is based on the Udemy course
+**"Modern Food Recipes App - Android Development with Kotlin"**
+by [Stefan Jovanovic](https://www.udemy.com/user/432ccf97-0b71-49ed-bb6f-2fe606116148/).
+
+> Note: The course is no longer available on Udemy.
+
+The app architecture and core features follow the course material.
 
 ## License
 
